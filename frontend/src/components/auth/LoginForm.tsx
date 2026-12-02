@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { useLoginMutation } from "@/features/dogs/dogsApi";
+import { useLoginMutation } from "@/services/auth.service";
 import { loginFormSchema, type LoginFormValues } from "@/features/dogs/schemas";
 import { extractApiErrorMessage } from "@/lib/apiError";
 

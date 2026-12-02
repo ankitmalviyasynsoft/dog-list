@@ -6,7 +6,7 @@ import { Dog, LayoutDashboard, LogIn, LogOut, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Button } from "@/components/ui/button";
-import { useGetMeQuery, useLogoutMutation } from "@/features/dogs/dogsApi";
+import { useGetMeQuery, useLogoutMutation } from "@/services/auth.service";
 import { extractApiErrorMessage } from "@/lib/apiError";
 import { cn } from "@/lib/utils";
 

@@ -13,14 +13,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useGetMeQuery } from "@/services/auth.service";
 import {
   useCreateDogMutation,
   useDeleteDogMutation,
   useGetDogByIdQuery,
   useGetDogsQuery,
-  useGetMeQuery,
   useUpdateDogMutation,
-} from "@/features/dogs/dogsApi";
+} from "@/services/dogs.service";
 import { resetFilters, setLimit, setPage, setSearch, setSort } from "@/features/dogs/dogsSlice";
 import type { DogBreed } from "@/features/dogs/types";
 import { useAppDispatch, useAppSelector } from "@/hooks/useAppStore";

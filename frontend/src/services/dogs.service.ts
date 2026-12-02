@@ -1,52 +1,8 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { getCsrfTokenFromCookie } from "@/lib/csrf";
-import type {
-  ApiSuccessResponse,
-  AuthUser,
-  DogBreed,
-  ListDogsParams,
-} from "./types";
+import type { ApiSuccessResponse, DogBreed, ListDogsParams } from "@/features/dogs/types";
+import { baseApi } from "./baseApi";
 
-export const dogsApi = createApi({
-  reducerPath: "dogsApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "/api/v1",
-    credentials: "include",
-    prepareHeaders: (headers) => {
-      const csrfToken = getCsrfTokenFromCookie();
-      if (csrfToken) {
-        headers.set("X-CSRF-Token", csrfToken);
-      }
-      return headers;
-    },
-  }),
-  tagTypes: ["Dog", "Auth"],
+export const dogsService = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getMe: builder.query<ApiSuccessResponse<{ user: AuthUser }>, void>({
-      query: () => "/auth/me",
-      providesTags: ["Auth"],
-    }),
-
-    login: builder.mutation<
-      ApiSuccessResponse<{ user: AuthUser }>,
-      { email: string; password: string }
-    >({
-      query: (credentials) => ({
-        url: "/auth/login",
-        method: "POST",
-        body: credentials,
-      }),
-      invalidatesTags: ["Auth"],
-    }),
-
-    logout: builder.mutation<ApiSuccessResponse<{ loggedOut: boolean }>, void>({
-      query: () => ({
-        url: "/auth/logout",
-        method: "POST",
-      }),
-      invalidatesTags: ["Auth"],
-    }),
-
     getDogs: builder.query<ApiSuccessResponse<DogBreed[]>, ListDogsParams | void>({
       query: (params) => {
         const queryParams = new URLSearchParams();
@@ -154,9 +110,6 @@ export const dogsApi = createApi({
 });
 
 export const {
-  useGetMeQuery,
-  useLoginMutation,
-  useLogoutMutation,
   useGetDogsQuery,
   useGetDogByIdQuery,
   useCreateDogMutation,
@@ -165,4 +118,4 @@ export const {
   useAddSubBreedMutation,
   useUpdateSubBreedMutation,
   useDeleteSubBreedMutation,
-} = dogsApi;
+} = dogsService;

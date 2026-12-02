@@ -51,20 +51,22 @@ export function generateCsrfToken(): string {
 }
 
 export function getAccessTokenCookieOptions(): CookieOptions {
+  const isProd = env.NODE_ENV === "production";
   return {
     httpOnly: true,
-    secure: env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: isProd,
+    sameSite: isProd ? "none" : "lax",
     path: "/",
     maxAge: 60 * 60 * 1000, // 1 hour
   };
 }
 
 export function getCsrfCookieOptions(): CookieOptions {
+  const isProd = env.NODE_ENV === "production";
   return {
     httpOnly: false,
-    secure: env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: isProd,
+    sameSite: isProd ? "none" : "lax",
     path: "/",
     maxAge: 60 * 60 * 1000, // 1 hour
   };

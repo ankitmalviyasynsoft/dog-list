@@ -13,7 +13,7 @@ import {
   useAddSubBreedMutation,
   useDeleteSubBreedMutation,
   useUpdateSubBreedMutation,
-} from "@/features/dogs/dogsApi";
+} from "@/services/dogs.service";
 import { subBreedFormSchema, type SubBreedFormValues } from "@/features/dogs/schemas";
 import type { DogBreed, SubBreed } from "@/features/dogs/types";
 import { extractApiErrorMessage } from "@/lib/apiError";

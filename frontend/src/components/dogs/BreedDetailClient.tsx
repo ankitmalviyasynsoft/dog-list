@@ -13,12 +13,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useGetMeQuery } from "@/services/auth.service";
 import {
   useDeleteDogMutation,
   useGetDogByIdQuery,
-  useGetMeQuery,
   useUpdateDogMutation,
-} from "@/features/dogs/dogsApi";
+} from "@/services/dogs.service";
 import { extractApiErrorMessage } from "@/lib/apiError";
 
 interface BreedDetailClientProps {

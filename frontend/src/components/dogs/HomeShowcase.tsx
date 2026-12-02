@@ -19,7 +19,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useGetDogsQuery, useGetMeQuery } from "@/features/dogs/dogsApi";
+import { useGetMeQuery } from "@/services/auth.service";
+import { useGetDogsQuery } from "@/services/dogs.service";
 import { resetFilters, setSearch } from "@/features/dogs/dogsSlice";
 import { useAppDispatch } from "@/hooks/useAppStore";
 

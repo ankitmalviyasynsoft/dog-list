@@ -6,6 +6,7 @@ import { AppError } from "../utils/appError";
 import {
   ACCESS_TOKEN_COOKIE,
   CSRF_TOKEN_COOKIE,
+  generateCsrfToken,
   getAccessTokenCookieOptions,
   getCsrfCookieOptions,
 } from "../utils/jwt";
@@ -20,7 +21,7 @@ export const authController = {
       res.cookie(ACCESS_TOKEN_COOKIE, accessToken, getAccessTokenCookieOptions());
       res.cookie(CSRF_TOKEN_COOKIE, csrfToken, getCsrfCookieOptions());
 
-      sendSuccess(res, { user }, 200, { message: "Logged in successfully" });
+      sendSuccess(res, { user, csrfToken }, 200, { message: "Logged in successfully" });
     } catch (error) {
       next(error);
     }
@@ -56,7 +57,12 @@ export const authController = {
         throw AppError.unauthorized("Authentication required");
       }
       const user = await authService.getCurrentUser(req.user.id);
-      sendSuccess(res, { user }, 200);
+      let csrfToken = req.cookies?.[CSRF_TOKEN_COOKIE] as string | undefined;
+      if (!csrfToken) {
+        csrfToken = generateCsrfToken();
+        res.cookie(CSRF_TOKEN_COOKIE, csrfToken, getCsrfCookieOptions());
+      }
+      sendSuccess(res, { user, csrfToken }, 200);
     } catch (error) {
       next(error);
     }

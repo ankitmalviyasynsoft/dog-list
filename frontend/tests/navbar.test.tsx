@@ -26,7 +26,7 @@ vi.mock("sonner", () => ({
   toast: { success: vi.fn(), error: vi.fn() },
 }));
 
-vi.mock("@/features/dogs/dogsApi", () => ({
+vi.mock("@/services/auth.service", () => ({
   useGetMeQuery: () => mockUseGetMeQuery(),
   useLogoutMutation: () => [vi.fn(), { isLoading: false }],
 }));
