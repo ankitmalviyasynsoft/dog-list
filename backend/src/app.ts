@@ -3,7 +3,7 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import pinoHttp from "pino-http";
-import { isDatabaseConnected } from "./config/database";
+import { connectDatabase, isDatabaseConnected } from "./config/database";
 import { env } from "./config/env";
 import { errorHandler, notFoundHandler } from "./middlewares/error.middleware";
 import { apiRateLimiter } from "./middlewares/rateLimit.middleware";
@@ -48,6 +48,30 @@ export function createApp() {
   app.use(cookieParser());
 
   app.use("/api/v1", apiRateLimiter);
+
+  // Ensure MongoDB is connected in serverless environments (reuses warm connection)
+  app.use(async (_req, _res, next) => {
+    try {
+      if (env.NODE_ENV !== "test" && !isDatabaseConnected()) {
+        await connectDatabase();
+      }
+      next();
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.get("/", (_req, res) => {
+    res.status(200).json({
+      success: true,
+      data: {
+        service: "dogs-api-backend",
+        status: "running",
+        health: "/api/v1/health",
+        dogs: "/api/v1/dogs",
+      },
+    });
+  });
 
   app.get("/api/v1/health", (_req, res) => {
     const dbConnected = isDatabaseConnected();

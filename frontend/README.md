@@ -3,6 +3,7 @@
 Standalone Next.js (App Router) + TypeScript + Redux Toolkit / RTK Query frontend for the **Dog Breed & Sub-Breed Management System**.
 
 ## Tech Stack
+
 - Next.js 16 (App Router), React 19, TypeScript (strict)
 - Tailwind CSS v4, Lucide Icons, Sonner
 - Redux Toolkit + RTK Query (`credentials: "include"` + automatic `X-CSRF-Token` header)
@@ -19,12 +20,12 @@ Standalone Next.js (App Router) + TypeScript + Redux Toolkit / RTK Query fronten
    ```bash
    cp .env.example .env.local
    ```
-   Set `BACKEND_API_URL=http://localhost:5001` (used server-side by `next.config.ts` to proxy `/api/v1/*` so auth cookies stay first-party).
+   Set `API_BASE_URL=http://localhost:5001` (used server-side by `next.config.ts` to proxy `/api/v1/*` so auth cookies stay first-party).
 3. Ensure the backend server is running, then start the frontend:
    ```bash
    npm run dev
    ```
-   *(If port `3000` is occupied on your machine, run `npm run dev -- -p 3001`.)*
+   _(If port `3000` is occupied on your machine, run `npm run dev -- -p 3001`.)_
 
 ## Routes
 
@@ -46,5 +47,5 @@ Standalone Next.js (App Router) + TypeScript + Redux Toolkit / RTK Query fronten
 ## Deploy (Vercel Hobby Tier)
 
 1. Import this repository into **Vercel** (Hobby free tier: non-commercial, 100 GB bandwidth, 1M function invocations, automatic HTTPS) and set **Root Directory** to `frontend` (configured via [vercel.json](vercel.json)).
-2. Set `BACKEND_API_URL` in Vercel Project Settings to your deployed backend URL (e.g. `https://<your-backend>.vercel.app`).
+2. Set `API_BASE_URL` in Vercel Project Settings to your deployed backend URL (e.g. `https://<your-backend>.vercel.app`).
 3. Deploy and verify `/dogs`, `/login`, and `/dashboard`.
