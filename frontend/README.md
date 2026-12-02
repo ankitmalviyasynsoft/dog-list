@@ -45,6 +45,6 @@ Standalone Next.js (App Router) + TypeScript + Redux Toolkit / RTK Query fronten
 
 ## Deploy (Vercel Hobby Tier)
 
-1. Import this `frontend/` project into **Vercel** (Hobby free tier: non-commercial, 100 GB bandwidth, 1M function invocations, automatic HTTPS).
-2. Set `BACKEND_API_URL` in Vercel Project Settings to your deployed backend URL (e.g. `https://<your-render-service>.onrender.com`).
+1. Import this repository into **Vercel** (Hobby free tier: non-commercial, 100 GB bandwidth, 1M function invocations, automatic HTTPS) and set **Root Directory** to `frontend` (configured via [vercel.json](vercel.json)).
+2. Set `BACKEND_API_URL` in Vercel Project Settings to your deployed backend URL (e.g. `https://<your-backend>.vercel.app`).
 3. Deploy and verify `/dogs`, `/login`, and `/dashboard`.

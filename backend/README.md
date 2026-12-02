@@ -64,11 +64,23 @@ Standalone Express.js + TypeScript + MongoDB REST API for the **Dog Breed & Sub-
 - `PUT /api/v1/dogs/:id/sub-breeds/:subBreedId` — Rename sub-breed (Admin + CSRF)
 - `DELETE /api/v1/dogs/:id/sub-breeds/:subBreedId` — Delete sub-breed (Admin + CSRF)
 
-## Deploy (MongoDB Atlas M0 + Render Free Web Service)
+## Deploy
 
+### Option A: Vercel (Serverless Express)
 1. Provision a free **MongoDB Atlas M0** cluster (512 MB storage, 500 concurrent connections) and seed it once:
    ```bash
    MONGODB_URI="mongodb+srv://..." npm run seed admin@example.com "YourStrongPassword123!"
    ```
-2. Deploy this `backend/` folder to **Render** (Free Web Service, 512 MB RAM, 750 hrs/mo; sleeps after 15 min inactivity) using [render.yaml](render.yaml).
-3. Configure `MONGODB_URI`, `JWT_SECRET`, and `CORS_ORIGIN` in Render's environment dashboard.
+2. Import this repository in **Vercel** and set **Root Directory** to `backend`.
+   - [vercel.json](vercel.json) routes all requests to the serverless Express entrypoint [api/index.ts](api/index.ts).
+3. Add environment variables in Vercel Project Settings:
+   - `NODE_ENV=production`
+   - `MONGODB_URI=mongodb+srv://...`
+   - `JWT_SECRET=<64-char-random-hex>`
+   - `JWT_EXPIRES_IN=1h`
+   - `CORS_ORIGIN=https://<your-frontend>.vercel.app`
+4. Deploy and verify `https://<your-backend>.vercel.app/api/v1/health`.
+
+### Option B: Render Free Web Service
+1. Deploy this `backend/` folder to **Render** (Free Web Service, 512 MB RAM, 750 hrs/mo; sleeps after 15 min inactivity) using [render.yaml](render.yaml).
+2. Configure `MONGODB_URI`, `JWT_SECRET`, and `CORS_ORIGIN` in Render's environment dashboard.

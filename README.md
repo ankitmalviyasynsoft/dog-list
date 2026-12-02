@@ -9,8 +9,8 @@ A full-stack **Dog Breed & Sub-Breed Management System** organized into two comp
 
 ## Live Application & Evaluator Access
 
-- **Live Frontend URL**: `https://<your-vercel-app>.vercel.app` *(update after Vercel deploy)*
-- **Live Backend Health Check**: `https://<your-render-service>.onrender.com/api/v1/health` *(update after Render deploy)*
+- **Live Frontend URL**: `https://<your-frontend>.vercel.app` *(update after Vercel deploy)*
+- **Live Backend Health Check**: `https://<your-backend>.vercel.app/api/v1/health` *(update after Vercel deploy)*
 - **Public GitHub Repository**: `https://github.com/<your-username>/<your-repo>` *(update after pushing)*
 
 > **Note for Evaluators**: Public browsing (`/dogs`, `/dogs/[id]`) requires no login. To test creating, updating, or deleting breeds/sub-breeds on `/dashboard`, sign in at `/login` using the admin credentials created when seeding the database.
